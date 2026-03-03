@@ -88,7 +88,6 @@ function clearDeletedData(settings, roles, channels) {
 
     return settings
 }
-app.
 
 app.use("/assets", express.static(__dirname + '/app/assets'));
 app.use("/css", express.static(__dirname + '/app/css'));
@@ -353,9 +352,6 @@ app.post("/api/settings", async function(req, res) {
         dbObj["settings.gain.min"] = xpMax
         dbObj["settings.gain.max"] = xpMin
     }
-
-    // prevent 0 curve
-    if (dbObj["settings.curve.3"] == 0 && dbObj["settings.curve.2"] == 0 && dbObj["settings.curve.1"] == 0) dbObj["settings.curve.1"] = 1
 
     dbObj['info.lastUpdate'] = Date.now()
 

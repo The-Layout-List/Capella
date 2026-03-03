@@ -89,9 +89,9 @@ If it's not connecting, try checking:
 ---
 
 ## Some other tips
-### Transferring data from the original Capella
+### Transferring data from the original Polaris
 **NOTE**: If you are listed as a bot developer, you can access the dashboard for any server your bot is in. The JSON import feature is heavily limited for non-devs (security reasons), so feel free to use this power in order to import .json files for others. 
-1. On the [original Capella dashboard](https://gdcolon.com/capella), go to the Data tab of your server settings and press **Download all data**. This will download a .json file
+1. On the [original Polaris dashboard](https://gdcolon.com/polaris), go to the Data tab of your server settings and press **Download all data**. This will download a .json file
 2. On your own hosted dashboard, go to the Data tab of your server settings, scroll down, and scroll down to the import settings section
 3. Upload the .json file and press import
 4. All data from Capella should be transferred!
