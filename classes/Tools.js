@@ -9,7 +9,7 @@ class Tools {
         this.WEBSITE = config.siteURL
         if (!this.WEBSITE.startsWith("http")) this.WEBSITE = "https://gdcolon.com/capella" // backup URL or some buttons will break
 
-        this.COLOR = 0x00ff80   // capella green
+        this.COLOR = 0x00FAFF   // capella green
 
         // has manage guild perm
         this.canManageServer = function(member=int?.member, nahnvm) {
