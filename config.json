@@ -7,7 +7,7 @@
   
   "enableWebServer": true,
   "serverPort": 6880,
-  "siteURL": "https://sphericle.xyz/capella",
+  "siteURL": "https://localhost:6880",
   
   "changelogURL": "",
   "supportURL": ""
