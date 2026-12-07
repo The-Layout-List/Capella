@@ -76,8 +76,10 @@ class Tools {
 
         // calculate xp to reach a level
         this.xpForLevel = function(lvl, settings) {
+            if (lvl <= 1) return 0 // members start at level 1
             if (lvl > settings.maxLevel) lvl = settings.maxLevel
-            let xpRequired = Object.entries(settings.curve).reduce((total, n) => total + (n[1] * (lvl ** n[0])), 0)
+            let x = lvl - 1 // curve is offset by 1 so that level 1 starts at 0 XP
+            let xpRequired = Object.entries(settings.curve).reduce((total, n) => total + (n[1] * (x ** n[0])), 0)
             return settings.rounding > 1 ? settings.rounding * Math.round(xpRequired / settings.rounding) : Math.round(xpRequired)
         }
 
@@ -97,7 +99,7 @@ class Tools {
         // check which level roles member should and shouldn't have
         this.checkLevelRoles = function(allRoles, roles, lvl, rewards, shouldHave, oldLevel) {
             rewards = rewards.filter(x => allRoles.some(r => r.id == x.id))
-            if (!oldLevel) oldLevel = lvl
+            if (oldLevel == null) oldLevel = lvl
             if (!shouldHave) shouldHave = this.getRolesForLevel(lvl, rewards)
             let currentLevelRoles = rewards.filter(x => roles.some(r => r.id == x.id))
             

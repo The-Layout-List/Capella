@@ -289,8 +289,10 @@ function getLevel(xp, settings) {
 }
 
 function xpForLevel(lvl, settings) {
+    if (lvl <= 1) return 0 // members start at level 1
     if (lvl > settings.maxLevel) lvl = settings.maxLevel
-    let xpRequired = Object.entries(settings.curve).reduce((total, n) => total + (n[1] * (lvl ** n[0])), 0)
+    let x = lvl - 1 // curve is offset by 1 so that level 1 starts at 0 XP
+    let xpRequired = Object.entries(settings.curve).reduce((total, n) => total + (n[1] * (x ** n[0])), 0)
     return settings.rounding > 1 ? settings.rounding * Math.round(xpRequired / settings.rounding) : xpRequired
 }
 
@@ -457,7 +459,7 @@ Fetch(`/api/leaderboard/${guildID}`).then(data => {
         let rSlot = roleSlot.clone()
         let role = data.roles.find(x => r.id == x.id)
         let roleXP = xpForLevel(r.level, data.settings)
-        let roleProgress = (!loggedIn || !data.user.id) ? 0 : data.user.xp / roleXP * 100
+        let roleProgress = (!loggedIn || !data.user.id) ? 0 : roleXP <= 0 ? 100 : (data.user.xp || 0) / roleXP * 100
         let roleColor = roleCol(role.color)
         let reachedRole = roleProgress >= 100
         let hasRole = loggedIn && data.user.id && data.user.roles.includes(r.id)
@@ -480,7 +482,7 @@ Fetch(`/api/leaderboard/${guildID}`).then(data => {
     for (let i=1; i <= data.settings.maxLevel; i++) {
         let lvlSlot = progressSlot.clone()
         let lvlXP = xpForLevel(i, data.settings)
-        let lvlProgress = !loggedIn ? 0 : data.user.xp ? data.user.xp / lvlXP * 100 : 0
+        let lvlProgress = !loggedIn ? 0 : lvlXP <= 0 ? 100 : data.user.xp ? data.user.xp / lvlXP * 100 : 0
         let lvlHue = i * 360 / 100
 
         if (i == userLevel.level + 1) lvlSlot.addClass('highlightedSlot')
