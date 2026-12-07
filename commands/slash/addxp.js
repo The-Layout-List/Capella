@@ -47,14 +47,14 @@ async run(client, int, tools) {
     }
 
     newXP = Math.max(0, newXP) // min 0
-    newLevel = tools.clamp(newLevel, 0, db.settings.maxLevel) // between 0 and max level
+    newLevel = tools.clamp(newLevel, 1, db.settings.maxLevel) // between 1 and max level
 
     if (newXP != xp) newLevel = tools.getLevel(newXP, db.settings)
     else if (newLevel != level) newXP = tools.xpForLevel(newLevel, db.settings)
 
     let syncMode = db.settings.rewardSyncing.sync
-    if (syncMode == "xp" || (syncMode == "level" && newLevel != level) || (newLevel > level)) { 
-        let roleCheck = tools.checkLevelRoles(int.guild.roles.cache, member.roles.cache, newLevel, db.settings.rewards)
+    if (syncMode == "xp" || (syncMode == "level" && newLevel != level) || (newLevel > level) || (!xp && newXP > 0)) { 
+        let roleCheck = tools.checkLevelRoles(int.guild.roles.cache, member.roles.cache, newLevel, db.settings.rewards, null, xp ? level : 0)
         tools.syncLevelRoles(member, roleCheck).catch(() => {})
     }
     let xpDiff = newXP - xp

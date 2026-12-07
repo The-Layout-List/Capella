@@ -46,8 +46,9 @@ async run(client, message, tools) {
 
     // auto sync roles on xp gain or level up
     let syncMode = settings.rewardSyncing.sync
-    if (syncMode == "xp" || (syncMode == "level" && levelUp)) { 
-        let roleCheck = tools.checkLevelRoles(message.guild.roles.cache, message.member.roles.cache, newLevel, settings.rewards, null, oldLevel)
+    let firstXP = !oldXP // members start at level 1, so their first XP is when level 1 reward roles get granted
+    if (syncMode == "xp" || (syncMode == "level" && (levelUp || firstXP))) { 
+        let roleCheck = tools.checkLevelRoles(message.guild.roles.cache, message.member.roles.cache, newLevel, settings.rewards, null, firstXP ? 0 : oldLevel)
         tools.syncLevelRoles(message.member, roleCheck).catch(() => {})
     }
 

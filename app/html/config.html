@@ -1564,6 +1564,7 @@
     }
 
     function getXPForLevel(level, curve, rounding) {
+        if (level <= 1) return 0 // members start at level 1
         let xpRequired = Object.entries(curve).reduce((total, n) => total + (n[1] * (level ** n[0])), 0)
         return rounding > 1 ? rounding * Math.round(xpRequired / rounding) : xpRequired
     }

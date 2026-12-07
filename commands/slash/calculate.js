@@ -43,7 +43,7 @@ async run(client, int, tools) {
 
     let remaining = targetXP - xp
     let reached = remaining <= 0
-    let percent = xp / targetXP * 100
+    let percent = targetXP > 0 ? xp / targetXP * 100 : 100
 
     let barSize = 33
     let barRepeat = Math.min(barSize, Math.round(percent / (100 / barSize)))
