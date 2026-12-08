@@ -1,0 +1,38 @@
+services:
+  capella:
+    build: .
+    image: capella:latest
+    restart: unless-stopped
+    # DISCORD_* and MONGO_DB_* come from .env (see .env.example)
+    env_file: .env
+    ports:
+      # host:container — container side must match "serverPort" in config.json
+      - "6880:6880"
+    volumes:
+      # edit config.json without rebuilding the image
+      - ./config.json:/app/config.json:ro
+      # persists bot status/version set by /setactivity and /setversion
+      - capella-auto:/app/json/auto
+    depends_on:
+      mongo:
+        condition: service_healthy
+        required: false # only used when the local-db profile is enabled
+
+  # Optional bundled MongoDB. Start it with:  docker compose --profile local-db up -d
+  # and set MONGO_DB_URI=mongodb://mongo:27017 in .env
+  mongo:
+    image: mongo:8
+    profiles: ["local-db"]
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  capella-auto:
+  mongo-data:

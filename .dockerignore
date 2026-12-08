@@ -1,0 +1,12 @@
+node_modules
+.env
+.git
+.gitignore
+.gitattributes
+.vscode
+.DS_Store
+**/.DS_Store
+json/auto
+Dockerfile
+docker-compose.yml
+*.code-workspace
